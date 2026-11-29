@@ -364,8 +364,7 @@ def play_eng_esp(y, palabras=None):
         # Guardamos la palabra seleccionada en la página actual
         current_page["args"] = (y, palabras)
 
-    global c
-    global e
+    global c,e,d
 
     if y == "Spa":
         d = palabras["Esp"]
@@ -410,7 +409,7 @@ def evalua(palabra):
         Label_evalua.configure(text="Correcto",font=("Arial",16))
         Label_evalua.pack()
     else:
-        texto = "Incorrecto \n La palabra correcta es: \n {} \n ".format(c)
+        texto = "Wrong \n {}   means: \n {} \n ".format(d,c)
         Label_evalua.configure(text=texto,font=("Arial",16))
         Label_evalua.pack()
     boton_again = tk.Button(ventana, text="Otra vez",font=("Arial",16), command=lambda: navegar(cambio_texto))
